@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-5">
+  <h2 class="text-center mb-4">Student List</h2>
+  <div class="text-end mb-3">
+    <a href="{{ url_for('add') }}" class="btn btn-success">Add Student</a>
+  </div>
+  <table class="table table-bordered text-center">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Course</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for student in students %}
+      <tr>
+        <td>{{ student.id }}</td>
+        <td>{{ student.name }}</td>
+        <td>{{ student.email }}</td>
+        <td>{{ student.course }}</td>
+        <td>
+          {% if student.status == 'Active' %}
+            <span class="badge bg-success">{{ student.status }}</span>
+          {% else %}
+            <span class="badge bg-secondary">{{ student.status }}</span>
+          {% endif %}
+        </td>
+        <td>
+          <a href="{{ url_for('edit', id=student.id) }}" class="btn btn-warning btn-sm">Edit</a>
+          <a href="{{ url_for('toggle_status', id=student.id) }}" class="btn btn-info btn-sm mx-2">
+            {% if student.status == 'Active' %}Deactivate{% else %}Activate{% endif %}
+          </a>
+          <a href="{{ url_for('delete', id=student.id) }}" class="btn btn-danger btn-sm">Delete</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
